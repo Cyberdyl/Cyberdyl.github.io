@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dylan — Portfolio</title>
+<meta name="description" content="Portfolio de Dylan : assistant domestique, e-commerce, bots, automatisations et outils auto-hébergés.">
+<style>
+  :root {
+    --fond: #f4f1ea; --encre: #17181c; --doux: #5d5f68; --trait: #d9d4c7;
+    --carte: #fbf9f4; --accent: #c2410c; --accent-fond: #fde9dc;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --texte: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fond: #121316; --encre: #ece9e1; --doux: #a09f9a; --trait: #2c2e34;
+      --carte: #191b1f; --accent: #fb923c; --accent-fond: #33200f;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--fond); color: var(--encre);
+    font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .page { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  header.haut {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 0; border-bottom: 1px solid var(--trait);
+    font-family: var(--mono); font-size: 13px;
+  }
+  header.haut nav a { margin-left: 22px; text-decoration: none; color: var(--doux); }
+  header.haut nav a:hover { color: var(--accent); }
+  .marque { font-weight: 700; letter-spacing: .04em; }
+  .marque span { color: var(--accent); }
+
+  .intro { padding: 88px 0 72px; border-bottom: 1px solid var(--trait); }
+  .sur { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; }
+  h1 {
+    font-family: var(--texte); font-weight: 500; letter-spacing: -.02em;
+    font-size: clamp(38px, 6.4vw, 68px); line-height: 1.06; margin: 18px 0 26px; max-width: 16ch;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .intro p { font-size: 19px; color: var(--doux); max-width: 60ch; margin: 0 0 30px; }
+  .boutons a {
+    display: inline-block; font-family: var(--mono); font-size: 14px; text-decoration: none;
+    padding: 11px 18px; border: 1px solid var(--encre); border-radius: 3px; margin: 0 10px 10px 0;
+  }
+  .boutons a.plein { background: var(--encre); color: var(--fond); }
+  .boutons a:hover { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+  section { padding: 64px 0; border-bottom: 1px solid var(--trait); }
+  h2 {
+    font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--doux); margin: 0 0 36px;
+  }
+  h2::before { content: "/ "; color: var(--accent); }
+
+  .projet {
+    display: grid; grid-template-columns: 64px 1fr; gap: 0 20px;
+    padding: 30px 0; border-top: 1px solid var(--trait);
+  }
+  .projet:first-of-type { border-top: 0; padding-top: 0; }
+  .num { font-family: var(--mono); font-size: 13px; color: var(--accent); padding-top: 9px; }
+  .projet h3 { font-family: var(--texte); font-weight: 500; font-size: 29px; letter-spacing: -.01em; margin: 0 0 4px; }
+  .type { font-family: var(--mono); font-size: 12.5px; color: var(--doux); margin-bottom: 12px; }
+  .projet p { margin: 0 0 12px; max-width: 66ch; }
+  .projet ul { margin: 0 0 14px; padding-left: 18px; color: var(--doux); max-width: 66ch; }
+  .projet li { margin-bottom: 3px; }
+  .tags span {
+    display: inline-block; font-family: var(--mono); font-size: 12px;
+    padding: 3px 9px; margin: 0 6px 6px 0; border-radius: 3px;
+    background: var(--accent-fond); color: var(--accent);
+  }
+  .lien { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+
+  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .bloc { background: var(--carte); border: 1px solid var(--trait); border-radius: 4px; padding: 20px; }
+  .bloc h4 { font-family: var(--mono); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  .bloc p { margin: 0; color: var(--doux); font-size: 15px; }
+
+  .apropos { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; }
+  .apropos p { font-family: var(--texte); font-size: 20px; line-height: 1.55; margin: 0 0 16px; }
+  .apropos dl { margin: 0; font-size: 15px; }
+  .apropos dt { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--doux); margin-top: 14px; }
+  .apropos dt:first-child { margin-top: 0; }
+  .apropos dd { margin: 2px 0 0; }
+
+  footer { padding: 34px 0 60px; font-family: var(--mono); font-size: 12.5px; color: var(--doux); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 680px) {
+    .intro { padding: 56px 0 48px; }
+    .projet { grid-template-columns: 1fr; }
+    .num { padding: 0 0 6px; }
+    .apropos { grid-template-columns: 1fr; gap: 24px; }
+    header.haut nav a { margin-left: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="haut">
+    <div class="marque">dylan<span>.</span></div>
+    <nav>
+      <a href="#projets">projets</a>
+      <a href="#competences">compétences</a>
+      <a href="#apropos">à propos</a>
+    </nav>
+  </header>
+
+  <div class="intro">
+    <div class="sur">Portfolio · Belgique</div>
+    <h1>Je construis des outils qui <em>tournent vraiment</em>, tous les jours.</h1>
+    <p>Développeur autodidacte. Je conçois, j'héberge et je fais vivre mes propres services :
+       un assistant domestique vocal, une boutique en ligne, des bots et des automatisations,
+       le tout sur mon propre serveur.</p>
+    <div class="boutons">
+      <a class="plein" href="#projets">Voir les projets</a>
+      <a href="https://github.com/Cyberdyl">GitHub</a>
+    </div>
+  </div>
+
+  <section id="projets">
+    <h2>Projets</h2>
+
+    <article class="projet">
+      <div class="num">01</div>
+      <div>
+        <h3>Jarvis</h3>
+        <div class="type">Assistant domestique auto-hébergé · en production chez moi</div>
+        <p>Un assistant qui pilote la maison, répond au téléphone et prévient quand quelque chose
+           demande mon attention. Il tourne en continu sur un mini-serveur Debian.</p>
+        <ul>
+          <li>Conversation vocale au téléphone en temps réel, avec coupure de parole (SIP, reconnaissance vocale en direct, synthèse de voix).</li>
+          <li>Domotique : automatisations, mode jeu, réveil fiable, éclairage qui suit la télévision.</li>
+          <li>Caméras et sonnette avec reconnaissance de visages, alertes sur Telegram.</li>
+          <li>Console de contrôle web et surveillance du serveur avec réparation automatique.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>Home Assistant</span><span>Frigate</span><span>Asterisk / SIP</span><span>Vosk</span><span>Docker</span><span>Telegram</span><span>Bash</span></div>
+      </div>
+    </article>
+
+    <article class="projet">
+      <div class="num">02</div>
+      <div>
+        <h3>Nuvora</h3>
+        <div class="type">Plateforme e-commerce · développée de zéro</div>
+        <p>Une boutique en ligne complète, sans Shopify ni WooCommerce : vitrine, API, paiement
+           et tâches de fond, déployée avec Docker Compose.</p>
+        <ul>
+          <li>Vitrine Next.js et API REST NestJS en TypeScript strict.</li>
+          <li>Paiement Stripe avec webhooks vérifiés cryptographiquement.</li>
+          <li>Files d'attente pour les traitements en arrière-plan.</li>
+        </ul>
+        <div class="tags"><span>Next.js</span><span>React</span><span>NestJS</span><span>TypeScript</span><span>PostgreSQL</span><span>Prisma</span><span>Redis / BullMQ</span><span>Stripe</span><span>Tailwind</span></div>
+      </div>
+    </article>
+
+    <article class="projet">
+      <div class="num">03</div>
+      <div>
+        <h3>Bot Discord Vantara</h3>
+        <div class="type">Bot communautaire · serveur de jeu de rôle FiveM</div>
+        <p>Un seul bot pour gérer tout un serveur Discord : accueil, modération, tickets de support,
+           candidatures et statut du serveur de jeu mis à jour chaque minute.</p>
+        <ul>
+          <li>Architecture en modules indépendants, réglages par serveur.</li>
+          <li>Tickets avec salons privés et copie de la discussion à la fermeture.</li>
+          <li>Journal complet : messages supprimés ou modifiés, arrivées, sanctions.</li>
+        </ul>
+        <div class="tags"><span>Node.js 22</span><span>discord.js 14</span><span>TypeScript</span><span>SQLite</span><span>Docker</span></div>
+      </div>
+    </article>
+
+    <article class="projet">
+      <div class="num">04</div>
+      <div>
+        <h3>Résumé travail</h3>
+        <div class="type">Automatisation · installable en cinq minutes</div>
+        <p>Chaque soir, un message Telegram résume les messages WhatsApp non lus et l'activité GitHub
+           du jour : points importants, choses à faire, choses attendues des autres.</p>
+        <ul>
+          <li>Tout tourne en local dans Docker, sans clé API.</li>
+          <li>Script Python sans aucune dépendance externe, livré avec ses tests.</li>
+          <li>Documentation pas à pas pour qu'un collègue l'installe seul.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>Docker Compose</span><span>WhatsApp (WAHA)</span><span>API GitHub</span><span>Telegram</span></div>
+      </div>
+    </article>
+
+    <article class="projet">
+      <div class="num">05</div>
+      <div>
+        <h3>Site d'apprentissage</h3>
+        <div class="type">Application web · 10 parcours, 211 leçons</div>
+        <p>Un site pour apprendre l'informatique pas à pas : HTML, CSS, JavaScript, Python, Lua,
+           Linux, réseaux et cybersécurité. Interface légère, sans framework.</p>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Docker</span></div>
+      </div>
+    </article>
+
+    <article class="projet">
+      <div class="num">06</div>
+      <div>
+        <h3>Console budget</h3>
+        <div class="type">Outil personnel · finances</div>
+        <p>Un tableau de bord qui importe les opérations bancaires chaque jour, les classe par
+           catégorie et garde une sauvegarde chiffrée.</p>
+        <div class="tags"><span>Python</span><span>Import bancaire</span><span>Chiffrement</span><span>Web</span></div>
+      </div>
+    </article>
+  </section>
+
+  <section id="competences">
+    <h2>Compétences</h2>
+    <div class="grille">
+      <div class="bloc"><h4>Langages</h4><p>Python, TypeScript, JavaScript, Bash, HTML et CSS. Notions de Lua.</p></div>
+      <div class="bloc"><h4>Web</h4><p>Next.js, React, NestJS, API REST, PostgreSQL, Prisma, SQLite, Redis, Stripe.</p></div>
+      <div class="bloc"><h4>Serveur</h4><p>Linux (Debian), Docker et Docker Compose, DNS, pare-feu nftables, tunnels Cloudflare, sauvegardes.</p></div>
+      <div class="bloc"><h4>Automatisation</h4><p>Home Assistant, bots Discord et Telegram, téléphonie SIP, reconnaissance et synthèse vocales.</p></div>
+    </div>
+  </section>
+
+  <section id="apropos">
+    <h2>À propos</h2>
+    <div class="apropos">
+      <div>
+        <p>J'apprends en construisant. Chaque projet ici est né d'un besoin réel, a été mis en service,
+           puis amélioré au fil des pannes et des idées.</p>
+        <p>J'aime les systèmes simples à faire tourner, bien documentés, et qui se surveillent tout seuls.</p>
+      </div>
+      <dl>
+        <dt>Basé en</dt><dd>Belgique</dd>
+        <dt>Langues</dt><dd>Français, anglais en cours</dd>
+        <dt>Code</dt><dd><a class="lien" href="https://github.com/Cyberdyl">github.com/Cyberdyl</a></dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Dylan</span>
+    <span>Fait main, sans framework.</span>
+  </footer>
+
+</div>
+</body>
+</html>
