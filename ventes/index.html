@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestion des ventes — maquette de démonstration</title>
+<meta name="description" content="Maquette cliquable d'une application de gestion des ventes en magasin. Données fictives.">
+<style>
+  :root {
+    --fond: #14080b; --panneau: #1e0f13; --carte: #27141a; --trait: #3a2128;
+    --encre: #f6ecee; --doux: #b59aa1; --accent: #ff5a6e; --accent2: #ffb347; --ok: #4ade80;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--encre); font-family: var(--sans); line-height: 1.5; }
+  button, input, select { font: inherit; color: inherit; }
+
+  .bandeau {
+    background: var(--accent2); color: #2a1500; font-size: 13.5px; text-align: center; padding: 7px 14px;
+  }
+  .bandeau a { color: inherit; font-weight: 600; }
+
+  .app { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 34px); }
+  aside { background: var(--panneau); border-right: 1px solid var(--trait); padding: 22px 14px; }
+  .logo { font-weight: 800; letter-spacing: .02em; font-size: 17px; padding: 0 10px 20px; }
+  .logo span { color: var(--accent); }
+  nav button {
+    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+    background: none; border: 0; border-radius: 8px; padding: 10px 12px; margin-bottom: 4px;
+    color: var(--doux); cursor: pointer; font-size: 15px;
+  }
+  nav button:hover { background: var(--carte); color: var(--encre); }
+  nav button.actif { background: var(--accent); color: #fff; font-weight: 600; }
+  .qui { margin-top: 26px; padding: 12px; border: 1px solid var(--trait); border-radius: 8px; font-size: 13px; color: var(--doux); }
+  .qui b { display: block; color: var(--encre); font-size: 14px; }
+
+  main { padding: 28px 32px 60px; max-width: 1080px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .sous { color: var(--doux); margin: 0 0 24px; font-size: 15px; }
+  .ecran { display: none; }
+  .ecran.actif { display: block; }
+
+  .tuiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .tuile { background: var(--carte); border: 1px solid var(--trait); border-radius: 12px; padding: 16px 18px; }
+  .tuile .lab { font-size: 12.5px; color: var(--doux); text-transform: uppercase; letter-spacing: .06em; }
+  .tuile .val { font-size: 30px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .tuile .note { font-size: 13px; color: var(--doux); }
+  .barre { height: 8px; background: var(--trait); border-radius: 99px; overflow: hidden; margin-top: 10px; }
+  .barre i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 99px; transition: width .4s; }
+
+  .carte { background: var(--carte); border: 1px solid var(--trait); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; }
+  .carte h2 { font-size: 15px; margin: 0 0 14px; }
+  .colonnes { display: flex; align-items: flex-end; gap: 10px; height: 150px; }
+  .colonnes div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; font-size: 12px; color: var(--doux); height: 100%; }
+  .colonnes i { display: block; width: 100%; max-width: 44px; background: var(--accent); border-radius: 6px 6px 0 0; opacity: .85; }
+  .colonnes div:last-child i { background: var(--accent2); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--doux); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--trait); }
+  td { padding: 10px; border-bottom: 1px solid var(--trait); }
+  tr:last-child td { border-bottom: 0; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .puce { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 99px; background: var(--trait); }
+  .puce.ok { background: #12351f; color: var(--ok); }
+  .puce.bas { background: #3d2408; color: var(--accent2); }
+  .puce.vide { background: #3d0f17; color: var(--accent); }
+
+  form.vente { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: end; }
+  label { display: block; font-size: 12.5px; color: var(--doux); margin-bottom: 5px; }
+  input, select { width: 100%; background: var(--fond); border: 1px solid var(--trait); border-radius: 8px; padding: 9px 11px; }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .btn { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
+  .btn:hover { filter: brightness(1.1); }
+  .apercu { margin-top: 12px; font-size: 14px; color: var(--doux); }
+  .apercu b { color: var(--accent2); }
+
+  .semaine { display: grid; grid-template-columns: 110px repeat(6, 1fr); gap: 6px; font-size: 13px; }
+  .semaine > div { padding: 9px 8px; border-radius: 8px; text-align: center; }
+  .semaine .tete { color: var(--doux); text-transform: uppercase; font-size: 11.5px; letter-spacing: .06em; }
+  .semaine .nom { text-align: left; font-weight: 600; }
+  .semaine .matin { background: #2c2140; }
+  .semaine .aprem { background: #40212b; }
+  .semaine .jour { background: #20362b; }
+  .semaine .repos { background: var(--panneau); color: var(--doux); }
+
+  .toast { position: fixed; bottom: 22px; right: 22px; background: var(--ok); color: #05270f; padding: 11px 16px; border-radius: 10px; font-weight: 600; opacity: 0; transform: translateY(10px); transition: .25s; pointer-events: none; }
+  .toast.vu { opacity: 1; transform: none; }
+
+  @media (max-width: 760px) {
+    .app { grid-template-columns: 1fr; }
+    aside { border-right: 0; border-bottom: 1px solid var(--trait); padding: 14px; }
+    .logo { padding-bottom: 12px; }
+    nav { display: flex; gap: 6px; overflow-x: auto; }
+    nav button { width: auto; white-space: nowrap; margin: 0; }
+    .qui { display: none; }
+    main { padding: 20px 16px 50px; }
+    .semaine { grid-template-columns: 80px repeat(6, 1fr); font-size: 11.5px; }
+    .tablo { overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bandeau">Maquette de démonstration · toutes les données sont fictives · <a href="../">← retour au portfolio</a></div>
+
+<div class="app">
+  <aside>
+    <div class="logo">ventes<span>.</span>magasin</div>
+    <nav>
+      <button data-e="bord" class="actif">Tableau de bord</button>
+      <button data-e="ventes">Ventes</button>
+      <button data-e="horaires">Horaires</button>
+      <button data-e="stock">Stock</button>
+    </nav>
+    <div class="qui"><b>Camille D.</b>Conseillère · Magasin Centre</div>
+  </aside>
+
+  <main>
+
+    <section class="ecran actif" id="bord">
+      <h1>Bonjour Camille</h1>
+      <p class="sous">Ton mois en un coup d'œil.</p>
+      <div class="tuiles">
+        <div class="tuile"><div class="lab">Ventes du mois</div><div class="val" id="t-nb">0</div><div class="note">objectif : <span id="t-obj">40</span></div><div class="barre"><i id="t-barre"></i></div></div>
+        <div class="tuile"><div class="lab">Commissions</div><div class="val" id="t-com">0 €</div><div class="note">calculées en direct</div></div>
+        <div class="tuile"><div class="lab">Prime d'objectif</div><div class="val" id="t-prime">0 €</div><div class="note" id="t-prime-note"></div></div>
+        <div class="tuile"><div class="lab">Classement magasin</div><div class="val">2<small style="font-size:15px;color:var(--doux)"> / 6</small></div><div class="note">+1 place cette semaine</div></div>
+      </div>
+      <div class="carte">
+        <h2>Ventes par semaine</h2>
+        <div class="colonnes" id="colonnes"></div>
+      </div>
+      <div class="carte">
+        <h2>Dernières ventes</h2>
+        <div class="tablo"><table><thead><tr><th>Date</th><th>Client</th><th>Produit</th><th class="n">Commission</th></tr></thead><tbody id="dernieres"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="ecran" id="ventes">
+      <h1>Ventes</h1>
+      <p class="sous">Encode une vente : la commission se calcule toute seule.</p>
+      <div class="carte">
+        <h2>Encoder une vente</h2>
+        <form class="vente" id="form">
+          <div><label for="f-client">Client</label><input id="f-client" placeholder="Nom du client" required></div>
+          <div><label for="f-produit">Produit</label><select id="f-produit"></select></div>
+          <div><label for="f-option">Option</label><select id="f-option"><option value="0">Aucune</option><option value="3">Assurance appareil (+3 €)</option><option value="2">Pack TV (+2 €)</option></select></div>
+          <div><button class="btn" type="submit">Enregistrer</button></div>
+        </form>
+        <div class="apercu">Commission prévue : <b id="apercu">0 €</b></div>
+      </div>
+      <div class="carte">
+        <h2>Toutes les ventes du mois</h2>
+        <div class="tablo"><table><thead><tr><th>Date</th><th>Client</th><th>Produit</th><th>Type</th><th class="n">Commission</th></tr></thead><tbody id="liste"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="ecran" id="horaires">
+      <h1>Horaires</h1>
+      <p class="sous">Planning de la semaine, Magasin Centre.</p>
+      <div class="carte"><div class="semaine" id="semaine"></div></div>
+      <div class="carte">
+        <h2>Congés</h2>
+        <div class="tablo"><table><thead><tr><th>Qui</th><th>Du</th><th>Au</th><th>État</th></tr></thead><tbody>
+          <tr><td>Camille D.</td><td>23/12</td><td>27/12</td><td><span class="puce ok">Accepté</span></td></tr>
+          <tr><td>Noah V.</td><td>02/01</td><td>03/01</td><td><span class="puce bas">En attente</span></td></tr>
+        </tbody></table></div>
+      </div>
+    </section>
+
+    <section class="ecran" id="stock">
+      <h1>Stock</h1>
+      <p class="sous">Inventaire partagé du magasin. Clique sur − ou + pour corriger.</p>
+      <div class="carte"><div class="tablo"><table><thead><tr><th>Article</th><th>Référence</th><th class="n">Quantité</th><th>État</th><th></th></tr></thead><tbody id="stock-liste"></tbody></table></div></div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast">Vente enregistrée</div>
+
+<script>
+// Données fictives : aucun client, vendeur ou chiffre réel.
+const PRODUITS = [
+  { nom: "Mobile 10 Go", type: "Mobile", com: 6 },
+  { nom: "Mobile illimité", type: "Mobile", com: 11 },
+  { nom: "Internet Fibre", type: "Internet", com: 18 },
+  { nom: "Pack Internet + TV", type: "Internet", com: 24 },
+  { nom: "Smartphone + abonnement", type: "Appareil", com: 15 }
+];
+const OBJECTIF = 40, PRIME = 150;
+let ventes = [
+  ["02/12","Martin L.",1,0],["03/12","Sarah B.",2,2],["03/12","Hugo P.",0,0],["05/12","Inès M.",3,0],
+  ["06/12","Louis T.",4,3],["09/12","Emma R.",1,0],["10/12","Jules C.",2,0],["11/12","Léa F.",0,0],
+  ["12/12","Adam G.",3,2],["13/12","Chloé N.",1,3],["16/12","Tom H.",4,0],["17/12","Nina S.",2,0],
+  ["18/12","Paul K.",0,0],["19/12","Zoé A.",3,0],["20/12","Maël D.",1,0]
+].map(([date, client, p, option]) => ({ date, client, p, option }));
+let stock = [
+  ["Smartphone A54","TEL-0412",7],["Smartphone S24","TEL-0530",2],["Routeur fibre","NET-0107",11],
+  ["Décodeur TV","TV-0220",0],["Carte SIM","SIM-0001",64],["Coque universelle","ACC-0915",3]
+].map(([nom, ref, qte]) => ({ nom, ref, qte }));
+
+const euro = n => n.toLocaleString("fr-BE") + " €";
+const com = v => PRODUITS[v.p].com + v.option;
+const $ = id => document.getElementById(id);
+
+function dessiner() {
+  const total = ventes.reduce((s, v) => s + com(v), 0);
+  $("t-nb").textContent = ventes.length;
+  $("t-obj").textContent = OBJECTIF;
+  $("t-barre").style.width = Math.min(100, ventes.length / OBJECTIF * 100) + "%";
+  $("t-com").textContent = euro(total);
+  const atteint = ventes.length >= OBJECTIF;
+  $("t-prime").textContent = euro(atteint ? PRIME : 0);
+  $("t-prime-note").textContent = atteint ? "objectif atteint" : "encore " + (OBJECTIF - ventes.length) + " ventes";
+
+  const ligne = (v, complet) => "<tr><td>" + v.date + "</td><td>" + v.client + "</td><td>" + PRODUITS[v.p].nom +
+    "</td>" + (complet ? "<td><span class='puce'>" + PRODUITS[v.p].type + "</span></td>" : "") +
+    "<td class='n'>" + euro(com(v)) + "</td></tr>";
+  const inverse = ventes.slice().reverse();
+  $("dernieres").innerHTML = inverse.slice(0, 5).map(v => ligne(v, false)).join("");
+  $("liste").innerHTML = inverse.map(v => ligne(v, true)).join("");
+
+  const semaines = [0, 0, 0, 0];
+  ventes.forEach(v => { const j = parseInt(v.date, 10); semaines[Math.min(3, Math.floor((j - 1) / 7))]++; });
+  const max = Math.max(...semaines, 1);
+  $("colonnes").innerHTML = semaines.map((n, i) =>
+    "<div><span>" + n + "</span><i style='height:" + (n / max * 100) + "%'></i>S" + (i + 1) + "</div>").join("");
+
+  $("stock-liste").innerHTML = stock.map((a, i) => {
+    const etat = a.qte === 0 ? ["vide", "Rupture"] : a.qte <= 3 ? ["bas", "Bas"] : ["ok", "En stock"];
+    return "<tr><td>" + a.nom + "</td><td style='font-family:var(--mono);font-size:13px;color:var(--doux)'>" + a.ref +
+      "</td><td class='n'>" + a.qte + "</td><td><span class='puce " + etat[0] + "'>" + etat[1] + "</span></td>" +
+      "<td class='n'><button class='btn' data-s='" + i + "' data-d='-1' style='padding:4px 11px'>−</button> " +
+      "<button class='btn' data-s='" + i + "' data-d='1' style='padding:4px 11px'>+</button></td></tr>";
+  }).join("");
+}
+
+// Navigation
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("actif", x === b));
+  document.querySelectorAll(".ecran").forEach(e => e.classList.toggle("actif", e.id === b.dataset.e));
+}));
+
+// Formulaire de vente
+$("f-produit").innerHTML = PRODUITS.map((p, i) => "<option value='" + i + "'>" + p.nom + " (" + p.com + " €)</option>").join("");
+const apercu = () => { $("apercu").textContent = euro(PRODUITS[+$("f-produit").value].com + +$("f-option").value); };
+$("f-produit").addEventListener("change", apercu);
+$("f-option").addEventListener("change", apercu);
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const client = $("f-client").value.trim();
+  if (!client) return;
+  ventes.push({ date: "21/12", client, p: +$("f-produit").value, option: +$("f-option").value });
+  $("f-client").value = "";
+  dessiner();
+  const t = $("toast"); t.classList.add("vu"); setTimeout(() => t.classList.remove("vu"), 1800);
+});
+
+// Stock
+$("stock-liste").addEventListener("click", e => {
+  const b = e.target.closest("button[data-s]");
+  if (!b) return;
+  const a = stock[+b.dataset.s];
+  a.qte = Math.max(0, a.qte + +b.dataset.d);
+  dessiner();
+});
+
+// Planning
+const JOURS = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
+const PLANNING = { "Camille D.": "MMAJ-M", "Noah V.": "AAMMJ-", "Lina R.": "-JJAAM", "Sam O.": "JM-MAJ" };
+const NOMS = { M: ["matin", "9h–14h"], A: ["aprem", "13h–18h"], J: ["jour", "9h–18h"], "-": ["repos", "repos"] };
+$("semaine").innerHTML = "<div></div>" + JOURS.map(j => "<div class='tete'>" + j + "</div>").join("") +
+  Object.entries(PLANNING).map(([nom, s]) => "<div class='nom'>" + nom + "</div>" +
+    [...s].map(c => "<div class='" + NOMS[c][0] + "'>" + NOMS[c][1] + "</div>").join("")).join("");
+
+apercu();
+dessiner();
+</script>
+</body>
+</html>
