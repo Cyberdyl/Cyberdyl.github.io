@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gestion des ventes — maquette de démonstration</title>
-<meta name="description" content="Maquette cliquable d'une application de gestion des ventes en magasin. Données fictives.">
+<title>Espace collaborateur — présentation de l'application</title>
+<meta name="description" content="Présentation complète d'une application interne pour points de vente télécom : ventes, commissions, horaires, stock, devis, SAV, administration.">
 <style>
   :root {
     --fond: #14080b; --panneau: #1e0f13; --carte: #27141a; --trait: #3a2128;
@@ -13,270 +13,357 @@
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--fond); color: var(--encre); font-family: var(--sans); line-height: 1.5; }
-  button, input, select { font: inherit; color: inherit; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fond); color: var(--encre); font-family: var(--sans); line-height: 1.55; }
+  a { color: inherit; }
+  .page { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-  .bandeau {
-    background: var(--accent2); color: #2a1500; font-size: 13.5px; text-align: center; padding: 7px 14px;
-  }
-  .bandeau a { color: inherit; font-weight: 600; }
-
-  .app { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 34px); }
-  aside { background: var(--panneau); border-right: 1px solid var(--trait); padding: 22px 14px; }
-  .logo { font-weight: 800; letter-spacing: .02em; font-size: 17px; padding: 0 10px 20px; }
+  .haut { position: sticky; top: 0; z-index: 5; background: rgba(20,8,11,.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--trait); }
+  .haut .page { display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 58px; }
+  .logo { font-weight: 800; font-size: 17px; text-decoration: none; white-space: nowrap; }
   .logo span { color: var(--accent); }
-  nav button {
-    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
-    background: none; border: 0; border-radius: 8px; padding: 10px 12px; margin-bottom: 4px;
-    color: var(--doux); cursor: pointer; font-size: 15px;
-  }
-  nav button:hover { background: var(--carte); color: var(--encre); }
-  nav button.actif { background: var(--accent); color: #fff; font-weight: 600; }
-  .qui { margin-top: 26px; padding: 12px; border: 1px solid var(--trait); border-radius: 8px; font-size: 13px; color: var(--doux); }
-  .qui b { display: block; color: var(--encre); font-size: 14px; }
+  .haut nav { display: flex; gap: 20px; font-size: 14px; overflow-x: auto; }
+  .haut nav a { text-decoration: none; color: var(--doux); white-space: nowrap; }
+  .haut nav a:hover { color: var(--encre); }
 
-  main { padding: 28px 32px 60px; max-width: 1080px; }
-  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -.01em; }
-  .sous { color: var(--doux); margin: 0 0 24px; font-size: 15px; }
-  .ecran { display: none; }
-  .ecran.actif { display: block; }
+  .hero { padding: 84px 0 64px; text-align: center; background: radial-gradient(ellipse 70% 60% at 50% 0%, #4a1320 0%, transparent 70%); }
+  .etiq { display: inline-block; font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent2); border: 1px solid var(--trait); border-radius: 99px; padding: 5px 14px; }
+  h1 { font-size: clamp(34px, 6vw, 60px); line-height: 1.08; letter-spacing: -.025em; margin: 22px auto 18px; max-width: 17ch; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero p { color: var(--doux); font-size: 19px; max-width: 60ch; margin: 0 auto 30px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; border-radius: 10px; padding: 12px 22px; margin: 0 6px 10px; border: 1px solid var(--trait); }
+  .btn.plein { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn:hover { filter: brightness(1.12); }
 
-  .tuiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 22px; }
-  .tuile { background: var(--carte); border: 1px solid var(--trait); border-radius: 12px; padding: 16px 18px; }
-  .tuile .lab { font-size: 12.5px; color: var(--doux); text-transform: uppercase; letter-spacing: .06em; }
-  .tuile .val { font-size: 30px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
-  .tuile .note { font-size: 13px; color: var(--doux); }
-  .barre { height: 8px; background: var(--trait); border-radius: 99px; overflow: hidden; margin-top: 10px; }
-  .barre i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 99px; transition: width .4s; }
+  .chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 46px 0 0; text-align: left; }
+  .chiffres div { background: var(--carte); border: 1px solid var(--trait); border-radius: 12px; padding: 16px 18px; }
+  .chiffres b { display: block; font-size: 28px; color: var(--accent2); }
+  .chiffres span { font-size: 14px; color: var(--doux); }
 
-  .carte { background: var(--carte); border: 1px solid var(--trait); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; }
-  .carte h2 { font-size: 15px; margin: 0 0 14px; }
-  .colonnes { display: flex; align-items: flex-end; gap: 10px; height: 150px; }
-  .colonnes div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; font-size: 12px; color: var(--doux); height: 100%; }
-  .colonnes i { display: block; width: 100%; max-width: 44px; background: var(--accent); border-radius: 6px 6px 0 0; opacity: .85; }
-  .colonnes div:last-child i { background: var(--accent2); }
+  section { padding: 70px 0; border-top: 1px solid var(--trait); }
+  .sur { font-family: var(--mono); font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  h2 { font-size: clamp(26px, 3.6vw, 36px); letter-spacing: -.02em; margin: 8px 0 12px; }
+  .chapo { color: var(--doux); max-width: 64ch; margin: 0 0 34px; font-size: 17px; }
 
-  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--doux); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--trait); }
-  td { padding: 10px; border-bottom: 1px solid var(--trait); }
+  /* Blocs « texte + écran » */
+  .duo { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; margin-bottom: 64px; }
+  .duo:last-child { margin-bottom: 0; }
+  .duo.inv > .texte { order: 2; }
+  .duo h3 { font-size: 24px; margin: 0 0 10px; letter-spacing: -.01em; }
+  .duo p { color: var(--doux); margin: 0 0 12px; }
+  .duo ul { margin: 0; padding-left: 18px; color: var(--doux); }
+  .duo li { margin-bottom: 5px; }
+  .duo li b { color: var(--encre); font-weight: 600; }
+
+  /* Faux écran */
+  .ecran { background: var(--panneau); border: 1px solid var(--trait); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.45); font-size: 13px; }
+  .ecran .barre-t { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--trait); color: var(--doux); font-size: 12px; }
+  .ecran .barre-t i { width: 9px; height: 9px; border-radius: 50%; background: var(--trait); }
+  .ecran .barre-t span { margin-left: 8px; }
+  .ecran .corps { padding: 16px; }
+  .mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  .mini div { background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; padding: 10px 12px; }
+  .mini small { display: block; color: var(--doux); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  .mini b { font-size: 20px; }
+  .jauge { height: 7px; border-radius: 99px; background: var(--trait); overflow: hidden; margin-top: 7px; }
+  .jauge i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .cols { display: flex; align-items: flex-end; gap: 8px; height: 90px; background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; padding: 12px; }
+  .cols i { flex: 1; background: var(--accent); border-radius: 5px 5px 0 0; opacity: .85; }
+  .cols i:last-child { background: var(--accent2); }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--doux); padding: 6px 8px; border-bottom: 1px solid var(--trait); font-weight: 600; }
+  td { padding: 8px; border-bottom: 1px solid var(--trait); }
   tr:last-child td { border-bottom: 0; }
-  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
-  .puce { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 99px; background: var(--trait); }
+  .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .puce { display: inline-block; font-size: 11.5px; padding: 2px 9px; border-radius: 99px; background: var(--trait); white-space: nowrap; }
   .puce.ok { background: #12351f; color: var(--ok); }
-  .puce.bas { background: #3d2408; color: var(--accent2); }
-  .puce.vide { background: #3d0f17; color: var(--accent); }
+  .puce.att { background: #3d2408; color: var(--accent2); }
+  .puce.ko { background: #3d0f17; color: var(--accent); }
+  .champs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .champ { background: var(--fond); border: 1px solid var(--trait); border-radius: 8px; padding: 8px 10px; }
+  .champ small { display: block; color: var(--doux); font-size: 11px; }
+  .total { display: flex; justify-content: space-between; align-items: center; background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; padding: 10px 12px; }
+  .total b { color: var(--accent2); font-size: 18px; }
+  .faux-btn { background: var(--accent); color: #fff; border-radius: 8px; padding: 7px 14px; font-weight: 600; }
+  .sem { display: grid; grid-template-columns: 78px repeat(6, 1fr); gap: 5px; font-size: 11.5px; }
+  .sem div { padding: 7px 4px; border-radius: 7px; text-align: center; }
+  .sem .t { color: var(--doux); text-transform: uppercase; font-size: 10.5px; }
+  .sem .nom { text-align: left; font-weight: 600; }
+  .sem .m { background: #2c2140; } .sem .a { background: #40212b; } .sem .j { background: #20362b; } .sem .r { background: var(--fond); color: var(--doux); }
+  .ligne-etat { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--trait); }
+  .ligne-etat:last-child { border-bottom: 0; }
+  .ligne-etat small { color: var(--doux); display: block; font-size: 11.5px; }
 
-  form.vente { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: end; }
-  label { display: block; font-size: 12.5px; color: var(--doux); margin-bottom: 5px; }
-  input, select { width: 100%; background: var(--fond); border: 1px solid var(--trait); border-radius: 8px; padding: 9px 11px; }
-  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .btn { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
-  .btn:hover { filter: brightness(1.1); }
-  .apercu { margin-top: 12px; font-size: 14px; color: var(--doux); }
-  .apercu b { color: var(--accent2); }
+  /* Grille des modules */
+  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .mod { background: var(--carte); border: 1px solid var(--trait); border-radius: 12px; padding: 20px; }
+  .mod .ico { width: 38px; height: 38px; border-radius: 10px; background: #3d0f17; color: var(--accent); display: grid; place-items: center; font-weight: 800; font-family: var(--mono); margin-bottom: 12px; }
+  .mod h4 { margin: 0 0 6px; font-size: 17px; }
+  .mod p { margin: 0; color: var(--doux); font-size: 14.5px; }
 
-  .semaine { display: grid; grid-template-columns: 110px repeat(6, 1fr); gap: 6px; font-size: 13px; }
-  .semaine > div { padding: 9px 8px; border-radius: 8px; text-align: center; }
-  .semaine .tete { color: var(--doux); text-transform: uppercase; font-size: 11.5px; letter-spacing: .06em; }
-  .semaine .nom { text-align: left; font-weight: 600; }
-  .semaine .matin { background: #2c2140; }
-  .semaine .aprem { background: #40212b; }
-  .semaine .jour { background: #20362b; }
-  .semaine .repos { background: var(--panneau); color: var(--doux); }
+  .tech { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .tech div { border: 1px solid var(--trait); border-radius: 12px; padding: 18px 20px; }
+  .tech h4 { margin: 0 0 8px; font-family: var(--mono); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent2); }
+  .tech p { margin: 0; color: var(--doux); font-size: 14.5px; }
 
-  .toast { position: fixed; bottom: 22px; right: 22px; background: var(--ok); color: #05270f; padding: 11px 16px; border-radius: 10px; font-weight: 600; opacity: 0; transform: translateY(10px); transition: .25s; pointer-events: none; }
-  .toast.vu { opacity: 1; transform: none; }
+  .fin { text-align: center; }
+  .fin p { color: var(--doux); max-width: 56ch; margin: 0 auto 26px; }
+  footer { border-top: 1px solid var(--trait); padding: 26px 0 50px; color: var(--doux); font-size: 13px; text-align: center; }
 
-  @media (max-width: 760px) {
-    .app { grid-template-columns: 1fr; }
-    aside { border-right: 0; border-bottom: 1px solid var(--trait); padding: 14px; }
-    .logo { padding-bottom: 12px; }
-    nav { display: flex; gap: 6px; overflow-x: auto; }
-    nav button { width: auto; white-space: nowrap; margin: 0; }
-    .qui { display: none; }
-    main { padding: 20px 16px 50px; }
-    .semaine { grid-template-columns: 80px repeat(6, 1fr); font-size: 11.5px; }
-    .tablo { overflow-x: auto; }
+  @media (max-width: 820px) {
+    .duo { grid-template-columns: 1fr; gap: 22px; margin-bottom: 48px; }
+    .duo.inv > .texte { order: 0; }
+    .hero { padding: 56px 0 44px; }
+    section { padding: 50px 0; }
+    .haut nav a:nth-child(n+4) { display: none; }
   }
 </style>
 </head>
 <body>
 
-<div class="bandeau">Maquette de démonstration · toutes les données sont fictives · <a href="../">← retour au portfolio</a></div>
-
-<div class="app">
-  <aside>
-    <div class="logo">ventes<span>.</span>magasin</div>
+<header class="haut">
+  <div class="page">
+    <a class="logo" href="#haut">espace<span>.</span>collaborateur</a>
     <nav>
-      <button data-e="bord" class="actif">Tableau de bord</button>
-      <button data-e="ventes">Ventes</button>
-      <button data-e="horaires">Horaires</button>
-      <button data-e="stock">Stock</button>
+      <a href="#ecrans">Écrans</a>
+      <a href="#modules">Modules</a>
+      <a href="#admin">Administration</a>
+      <a href="#technique">Technique</a>
+      <a href="../">← Portfolio</a>
     </nav>
-    <div class="qui"><b>Camille D.</b>Conseillère · Magasin Centre</div>
-  </aside>
+  </div>
+</header>
 
-  <main>
-
-    <section class="ecran actif" id="bord">
-      <h1>Bonjour Camille</h1>
-      <p class="sous">Ton mois en un coup d'œil.</p>
-      <div class="tuiles">
-        <div class="tuile"><div class="lab">Ventes du mois</div><div class="val" id="t-nb">0</div><div class="note">objectif : <span id="t-obj">40</span></div><div class="barre"><i id="t-barre"></i></div></div>
-        <div class="tuile"><div class="lab">Commissions</div><div class="val" id="t-com">0 €</div><div class="note">calculées en direct</div></div>
-        <div class="tuile"><div class="lab">Prime d'objectif</div><div class="val" id="t-prime">0 €</div><div class="note" id="t-prime-note"></div></div>
-        <div class="tuile"><div class="lab">Classement magasin</div><div class="val">2<small style="font-size:15px;color:var(--doux)"> / 6</small></div><div class="note">+1 place cette semaine</div></div>
-      </div>
-      <div class="carte">
-        <h2>Ventes par semaine</h2>
-        <div class="colonnes" id="colonnes"></div>
-      </div>
-      <div class="carte">
-        <h2>Dernières ventes</h2>
-        <div class="tablo"><table><thead><tr><th>Date</th><th>Client</th><th>Produit</th><th class="n">Commission</th></tr></thead><tbody id="dernieres"></tbody></table></div>
-      </div>
-    </section>
-
-    <section class="ecran" id="ventes">
-      <h1>Ventes</h1>
-      <p class="sous">Encode une vente : la commission se calcule toute seule.</p>
-      <div class="carte">
-        <h2>Encoder une vente</h2>
-        <form class="vente" id="form">
-          <div><label for="f-client">Client</label><input id="f-client" placeholder="Nom du client" required></div>
-          <div><label for="f-produit">Produit</label><select id="f-produit"></select></div>
-          <div><label for="f-option">Option</label><select id="f-option"><option value="0">Aucune</option><option value="3">Assurance appareil (+3 €)</option><option value="2">Pack TV (+2 €)</option></select></div>
-          <div><button class="btn" type="submit">Enregistrer</button></div>
-        </form>
-        <div class="apercu">Commission prévue : <b id="apercu">0 €</b></div>
-      </div>
-      <div class="carte">
-        <h2>Toutes les ventes du mois</h2>
-        <div class="tablo"><table><thead><tr><th>Date</th><th>Client</th><th>Produit</th><th>Type</th><th class="n">Commission</th></tr></thead><tbody id="liste"></tbody></table></div>
-      </div>
-    </section>
-
-    <section class="ecran" id="horaires">
-      <h1>Horaires</h1>
-      <p class="sous">Planning de la semaine, Magasin Centre.</p>
-      <div class="carte"><div class="semaine" id="semaine"></div></div>
-      <div class="carte">
-        <h2>Congés</h2>
-        <div class="tablo"><table><thead><tr><th>Qui</th><th>Du</th><th>Au</th><th>État</th></tr></thead><tbody>
-          <tr><td>Camille D.</td><td>23/12</td><td>27/12</td><td><span class="puce ok">Accepté</span></td></tr>
-          <tr><td>Noah V.</td><td>02/01</td><td>03/01</td><td><span class="puce bas">En attente</span></td></tr>
-        </tbody></table></div>
-      </div>
-    </section>
-
-    <section class="ecran" id="stock">
-      <h1>Stock</h1>
-      <p class="sous">Inventaire partagé du magasin. Clique sur − ou + pour corriger.</p>
-      <div class="carte"><div class="tablo"><table><thead><tr><th>Article</th><th>Référence</th><th class="n">Quantité</th><th>État</th><th></th></tr></thead><tbody id="stock-liste"></tbody></table></div></div>
-    </section>
-
-  </main>
+<div class="hero" id="haut">
+  <div class="page">
+    <span class="etiq">Application interne · Lopes Retail · en production</span>
+    <h1>Tout le magasin dans <em>une seule application</em>.</h1>
+    <p>L'outil quotidien des conseillers en points de vente télécom : encoder une vente, suivre ses commissions,
+       voir son horaire, gérer le stock, les devis et le service après-vente. Sur ordinateur, tablette et téléphone.</p>
+    <a class="btn plein" href="demo/">Essayer la démo cliquable</a>
+    <a class="btn" href="#ecrans">Voir les écrans</a>
+    <div class="chiffres">
+      <div><b>13</b><span>modules métier, chargés à la demande</span></div>
+      <div><b>12</b><span>tâches automatiques : rapports, rappels, sauvegardes</span></div>
+      <div><b>3</b><span>supports : web installable, app iOS, panneau d'administration</span></div>
+      <div><b>0</b><span>framework : PHP et JavaScript écrits à la main</span></div>
+    </div>
+  </div>
 </div>
 
-<div class="toast" id="toast">Vente enregistrée</div>
+<section id="ecrans">
+  <div class="page">
+    <div class="sur">Les écrans principaux</div>
+    <h2>Ce que le conseiller voit chaque jour</h2>
+    <p class="chapo">Les écrans ci-dessous sont des reconstitutions avec des données fictives. Aucun client, vendeur ou chiffre réel.</p>
 
-<script>
-// Données fictives : aucun client, vendeur ou chiffre réel.
-const PRODUITS = [
-  { nom: "Mobile 10 Go", type: "Mobile", com: 6 },
-  { nom: "Mobile illimité", type: "Mobile", com: 11 },
-  { nom: "Internet Fibre", type: "Internet", com: 18 },
-  { nom: "Pack Internet + TV", type: "Internet", com: 24 },
-  { nom: "Smartphone + abonnement", type: "Appareil", com: 15 }
-];
-const OBJECTIF = 40, PRIME = 150;
-let ventes = [
-  ["02/12","Martin L.",1,0],["03/12","Sarah B.",2,2],["03/12","Hugo P.",0,0],["05/12","Inès M.",3,0],
-  ["06/12","Louis T.",4,3],["09/12","Emma R.",1,0],["10/12","Jules C.",2,0],["11/12","Léa F.",0,0],
-  ["12/12","Adam G.",3,2],["13/12","Chloé N.",1,3],["16/12","Tom H.",4,0],["17/12","Nina S.",2,0],
-  ["18/12","Paul K.",0,0],["19/12","Zoé A.",3,0],["20/12","Maël D.",1,0]
-].map(([date, client, p, option]) => ({ date, client, p, option }));
-let stock = [
-  ["Smartphone A54","TEL-0412",7],["Smartphone S24","TEL-0530",2],["Routeur fibre","NET-0107",11],
-  ["Décodeur TV","TV-0220",0],["Carte SIM","SIM-0001",64],["Coque universelle","ACC-0915",3]
-].map(([nom, ref, qte]) => ({ nom, ref, qte }));
+    <div class="duo">
+      <div class="texte">
+        <h3>Tableau de bord</h3>
+        <p>À l'ouverture, le conseiller voit où il en est dans son mois, sans rien calculer lui-même.</p>
+        <ul>
+          <li><b>Objectif mensuel</b> avec la progression en direct.</li>
+          <li><b>Commissions et primes</b> déjà acquises, et ce qu'il manque pour le palier suivant.</li>
+          <li><b>Simulation</b> : « si je fais encore 5 ventes, je gagne combien ? »</li>
+          <li><b>Classement</b> du magasin et nouveautés de l'équipe.</li>
+        </ul>
+      </div>
+      <div class="ecran">
+        <div class="barre-t"><i></i><i></i><i></i><span>Tableau de bord</span></div>
+        <div class="corps">
+          <div class="mini">
+            <div><small>Ventes</small><b>27</b> / 40<div class="jauge"><i style="width:67%"></i></div></div>
+            <div><small>Commissions</small><b>318 €</b></div>
+            <div><small>Classement</small><b>2</b> / 6</div>
+          </div>
+          <div class="cols"><i style="height:45%"></i><i style="height:70%"></i><i style="height:58%"></i><i style="height:92%"></i></div>
+        </div>
+      </div>
+    </div>
 
-const euro = n => n.toLocaleString("fr-BE") + " €";
-const com = v => PRODUITS[v.p].com + v.option;
-const $ = id => document.getElementById(id);
+    <div class="duo inv">
+      <div class="texte">
+        <h3>Encodage des ventes</h3>
+        <p>Le cœur de l'application : chaque vente est saisie en quelques clics et la commission est calculée tout de suite.</p>
+        <ul>
+          <li><b>Catalogue</b> par opérateur : mobile, internet, TV, appareils, options.</li>
+          <li><b>Règles de commission</b> appliquées automatiquement, avec les bonus de combinaison.</li>
+          <li><b>Brouillons</b> : une vente commencée n'est jamais perdue.</li>
+          <li><b>Contrôles</b> : alerte si un collègue a déjà un devis en cours pour ce client.</li>
+        </ul>
+      </div>
+      <div class="ecran">
+        <div class="barre-t"><i></i><i></i><i></i><span>Encoder une vente</span></div>
+        <div class="corps">
+          <div class="champs">
+            <div class="champ"><small>Client</small>Martin L.</div>
+            <div class="champ"><small>Opérateur</small>Opérateur A</div>
+            <div class="champ"><small>Produit</small>Pack Internet + TV</div>
+            <div class="champ"><small>Option</small>Mobile illimité</div>
+          </div>
+          <div class="total"><span>Commission prévue <b>&nbsp;37 €</b></span><span class="faux-btn">Enregistrer</span></div>
+        </div>
+      </div>
+    </div>
 
-function dessiner() {
-  const total = ventes.reduce((s, v) => s + com(v), 0);
-  $("t-nb").textContent = ventes.length;
-  $("t-obj").textContent = OBJECTIF;
-  $("t-barre").style.width = Math.min(100, ventes.length / OBJECTIF * 100) + "%";
-  $("t-com").textContent = euro(total);
-  const atteint = ventes.length >= OBJECTIF;
-  $("t-prime").textContent = euro(atteint ? PRIME : 0);
-  $("t-prime-note").textContent = atteint ? "objectif atteint" : "encore " + (OBJECTIF - ventes.length) + " ventes";
+    <div class="duo">
+      <div class="texte">
+        <h3>Commissions, incentives et bonus</h3>
+        <p>Chacun suit ses gains au jour le jour, et la clôture mensuelle se fait sans tableur.</p>
+        <ul>
+          <li><b>Détail vente par vente</b>, avec l'historique des corrections.</li>
+          <li><b>Challenges</b> (incentives) avec paliers et dates de clôture.</li>
+          <li><b>Solde de bonus</b> tenu dans un module à part, avec sa propre base.</li>
+          <li><b>Exports</b> pour la comptabilité et rapport mensuel envoyé par e-mail.</li>
+        </ul>
+      </div>
+      <div class="ecran">
+        <div class="barre-t"><i></i><i></i><i></i><span>Mes commissions — décembre</span></div>
+        <div class="corps">
+          <table>
+            <tr><th>Date</th><th>Produit</th><th>État</th><th class="n">Montant</th></tr>
+            <tr><td>18/12</td><td>Internet Fibre</td><td><span class="puce ok">Validée</span></td><td class="n">18 €</td></tr>
+            <tr><td>19/12</td><td>Mobile illimité</td><td><span class="puce ok">Validée</span></td><td class="n">11 €</td></tr>
+            <tr><td>20/12</td><td>Pack Internet + TV</td><td><span class="puce att">En attente</span></td><td class="n">24 €</td></tr>
+            <tr><td>20/12</td><td>Smartphone + abo</td><td><span class="puce ko">Annulée</span></td><td class="n">0 €</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
 
-  const ligne = (v, complet) => "<tr><td>" + v.date + "</td><td>" + v.client + "</td><td>" + PRODUITS[v.p].nom +
-    "</td>" + (complet ? "<td><span class='puce'>" + PRODUITS[v.p].type + "</span></td>" : "") +
-    "<td class='n'>" + euro(com(v)) + "</td></tr>";
-  const inverse = ventes.slice().reverse();
-  $("dernieres").innerHTML = inverse.slice(0, 5).map(v => ligne(v, false)).join("");
-  $("liste").innerHTML = inverse.map(v => ligne(v, true)).join("");
+    <div class="duo inv">
+      <div class="texte">
+        <h3>Horaires et congés</h3>
+        <p>Le planning de chaque magasin, consultable partout, et les demandes de congé sans papier.</p>
+        <ul>
+          <li><b>Planning hebdomadaire</b> par magasin, envoyé par e-mail chaque semaine.</li>
+          <li><b>Agenda</b> synchronisé avec le calendrier du téléphone.</li>
+          <li><b>Congés</b> : demande, validation, et solde calculé selon les règles de l'entreprise.</li>
+        </ul>
+      </div>
+      <div class="ecran">
+        <div class="barre-t"><i></i><i></i><i></i><span>Horaires — semaine 51</span></div>
+        <div class="corps">
+          <div class="sem">
+            <div></div><div class="t">Lun</div><div class="t">Mar</div><div class="t">Mer</div><div class="t">Jeu</div><div class="t">Ven</div><div class="t">Sam</div>
+            <div class="nom">Camille</div><div class="m">9–14</div><div class="m">9–14</div><div class="a">13–18</div><div class="j">9–18</div><div class="r">repos</div><div class="m">9–14</div>
+            <div class="nom">Noah</div><div class="a">13–18</div><div class="a">13–18</div><div class="m">9–14</div><div class="m">9–14</div><div class="j">9–18</div><div class="r">repos</div>
+            <div class="nom">Lina</div><div class="r">repos</div><div class="j">9–18</div><div class="j">9–18</div><div class="a">13–18</div><div class="a">13–18</div><div class="m">9–14</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  const semaines = [0, 0, 0, 0];
-  ventes.forEach(v => { const j = parseInt(v.date, 10); semaines[Math.min(3, Math.floor((j - 1) / 7))]++; });
-  const max = Math.max(...semaines, 1);
-  $("colonnes").innerHTML = semaines.map((n, i) =>
-    "<div><span>" + n + "</span><i style='height:" + (n / max * 100) + "%'></i>S" + (i + 1) + "</div>").join("");
+<section id="modules">
+  <div class="page">
+    <div class="sur">Tous les modules</div>
+    <h2>Une application, treize métiers</h2>
+    <p class="chapo">Chaque onglet est un module indépendant, chargé seulement quand on l'ouvre. L'application démarre vite, même sur un vieux poste de magasin.</p>
+    <div class="grille">
+      <div class="mod"><div class="ico">01</div><h4>Tableau de bord</h4><p>Objectifs, progression, simulation des gains et classement.</p></div>
+      <div class="mod"><div class="ico">02</div><h4>Ventes</h4><p>Encodage, brouillons, corrections et historique complet.</p></div>
+      <div class="mod"><div class="ico">03</div><h4>Commissions</h4><p>Calcul automatique, exports et rapport mensuel.</p></div>
+      <div class="mod"><div class="ico">04</div><h4>Incentives et bonus</h4><p>Challenges à paliers et solde de bonus par vendeur.</p></div>
+      <div class="mod"><div class="ico">05</div><h4>Horaires</h4><p>Planning par magasin, e-mail hebdomadaire, agenda synchronisé.</p></div>
+      <div class="mod"><div class="ico">06</div><h4>Congés</h4><p>Demandes, validations et soldes calculés.</p></div>
+      <div class="mod"><div class="ico">07</div><h4>Stock</h4><p>Inventaire partagé par magasin, mis à jour en direct.</p></div>
+      <div class="mod"><div class="ico">08</div><h4>Devis</h4><p>Devis par opérateur, suivi jusqu'à la vente, sans doublon entre collègues.</p></div>
+      <div class="mod"><div class="ico">09</div><h4>Fax du jour</h4><p>Les infos de la journée diffusées par e-mail.</p></div>
+      <div class="mod"><div class="ico">10</div><h4>Service après-vente</h4><p>Portail SAV : dossiers clients et suivi.</p></div>
+      <div class="mod"><div class="ico">11</div><h4>Étiquettes</h4><p>Étiquettes de prix générées et imprimées depuis le navigateur.</p></div>
+      <div class="mod"><div class="ico">12</div><h4>Mailing</h4><p>Messages aux équipes, avec modèles et journal des envois.</p></div>
+      <div class="mod"><div class="ico">13</div><h4>Accès mobile</h4><p>Connexion de l'app iOS avec un jeton personnel par vendeur.</p></div>
+    </div>
+  </div>
+</section>
 
-  $("stock-liste").innerHTML = stock.map((a, i) => {
-    const etat = a.qte === 0 ? ["vide", "Rupture"] : a.qte <= 3 ? ["bas", "Bas"] : ["ok", "En stock"];
-    return "<tr><td>" + a.nom + "</td><td style='font-family:var(--mono);font-size:13px;color:var(--doux)'>" + a.ref +
-      "</td><td class='n'>" + a.qte + "</td><td><span class='puce " + etat[0] + "'>" + etat[1] + "</span></td>" +
-      "<td class='n'><button class='btn' data-s='" + i + "' data-d='-1' style='padding:4px 11px'>−</button> " +
-      "<button class='btn' data-s='" + i + "' data-d='1' style='padding:4px 11px'>+</button></td></tr>";
-  }).join("");
-}
+<section id="admin">
+  <div class="page">
+    <div class="sur">Côté direction et informatique</div>
+    <h2>Un panneau d'administration à part</h2>
+    <p class="chapo">Séparé de l'application des vendeurs, avec sa propre connexion et un journal de tout ce qui s'y fait.</p>
 
-// Navigation
-document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("actif", x === b));
-  document.querySelectorAll(".ecran").forEach(e => e.classList.toggle("actif", e.id === b.dataset.e));
-}));
+    <div class="duo">
+      <div class="texte">
+        <h3>Surveillance et automatismes</h3>
+        <p>L'application se surveille toute seule et prévient quand quelque chose ne va pas.</p>
+        <ul>
+          <li><b>Tâches planifiées</b> : rapports hebdomadaires et mensuels, rappels de commissions, clôture des challenges.</li>
+          <li><b>Sauvegardes</b> automatiques avec rapport par e-mail.</li>
+          <li><b>Rapport d'erreurs</b> hebdomadaire et suivi des temps de réponse.</li>
+          <li><b>Journal des e-mails</b> envoyés et journal d'audit des actions.</li>
+        </ul>
+      </div>
+      <div class="ecran">
+        <div class="barre-t"><i></i><i></i><i></i><span>Administration — Surveillance</span></div>
+        <div class="corps">
+          <div class="ligne-etat"><div>Planning hebdomadaire<small>chaque dimanche, 18:00</small></div><span class="puce ok">OK</span></div>
+          <div class="ligne-etat"><div>Sauvegarde<small>toutes les 12 heures</small></div><span class="puce ok">OK</span></div>
+          <div class="ligne-etat"><div>Rapport d'erreurs<small>chaque lundi, 07:00</small></div><span class="puce ok">OK</span></div>
+          <div class="ligne-etat"><div>Rappel des commissions<small>le 25 du mois</small></div><span class="puce att">Prévu</span></div>
+          <div class="ligne-etat"><div>Contrôle des accès<small>toutes les heures</small></div><span class="puce ok">OK</span></div>
+        </div>
+      </div>
+    </div>
 
-// Formulaire de vente
-$("f-produit").innerHTML = PRODUITS.map((p, i) => "<option value='" + i + "'>" + p.nom + " (" + p.com + " €)</option>").join("");
-const apercu = () => { $("apercu").textContent = euro(PRODUITS[+$("f-produit").value].com + +$("f-option").value); };
-$("f-produit").addEventListener("change", apercu);
-$("f-option").addEventListener("change", apercu);
-$("form").addEventListener("submit", e => {
-  e.preventDefault();
-  const client = $("f-client").value.trim();
-  if (!client) return;
-  ventes.push({ date: "21/12", client, p: +$("f-produit").value, option: +$("f-option").value });
-  $("f-client").value = "";
-  dessiner();
-  const t = $("toast"); t.classList.add("vu"); setTimeout(() => t.classList.remove("vu"), 1800);
-});
+    <div class="duo inv">
+      <div class="texte">
+        <h3>Comptes, rôles et sécurité</h3>
+        <p>Chaque personne ne voit que ce qui la concerne, et chaque accès est contrôlé.</p>
+        <ul>
+          <li><b>Rôles</b> distincts : vendeur, administrateur, informatique.</li>
+          <li><b>Double authentification</b> et reconnaissance des appareils.</li>
+          <li><b>Demandes d'accès</b> validées par un responsable, par e-mail.</li>
+          <li><b>Validation par lot</b> des ventes en fin de mois.</li>
+        </ul>
+      </div>
+      <div class="ecran">
+        <div class="barre-t"><i></i><i></i><i></i><span>Administration — Comptes</span></div>
+        <div class="corps">
+          <table>
+            <tr><th>Compte</th><th>Rôle</th><th>2FA</th><th>État</th></tr>
+            <tr><td>Camille D.</td><td>Vendeuse</td><td><span class="puce ok">Active</span></td><td><span class="puce ok">Actif</span></td></tr>
+            <tr><td>Noah V.</td><td>Responsable</td><td><span class="puce ok">Active</span></td><td><span class="puce ok">Actif</span></td></tr>
+            <tr><td>Lina R.</td><td>Vendeuse</td><td><span class="puce att">À activer</span></td><td><span class="puce att">Nouvel appareil</span></td></tr>
+            <tr><td>Sam O.</td><td>Vendeur</td><td><span class="puce ok">Active</span></td><td><span class="puce ko">Suspendu</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-// Stock
-$("stock-liste").addEventListener("click", e => {
-  const b = e.target.closest("button[data-s]");
-  if (!b) return;
-  const a = stock[+b.dataset.s];
-  a.qte = Math.max(0, a.qte + +b.dataset.d);
-  dessiner();
-});
+<section id="technique">
+  <div class="page">
+    <div class="sur">Sous le capot</div>
+    <h2>Comment c'est construit</h2>
+    <p class="chapo">Pas de framework : tout est écrit à la main, pour rester léger et tourner sur un hébergement mutualisé classique.</p>
+    <div class="tech">
+      <div><h4>Interface</h4><p>JavaScript en modules ES, application installable (PWA) avec service worker et mise à jour automatique des versions.</p></div>
+      <div><h4>Serveur</h4><p>API PHP à point d'entrée unique, contrôleurs par domaine, base MariaDB via PDO.</p></div>
+      <div><h4>Mobile</h4><p>API dédiée pour l'application iOS, jetons par vendeur, clés en lecture seule, notifications push.</p></div>
+      <div><h4>Sécurité</h4><p>Sessions durcies, protection CSRF, liens signés, en-têtes de sécurité, journal d'audit.</p></div>
+      <div><h4>E-mails</h4><p>Envoi SMTP, mise en page commune, chaque envoi journalisé et consultable.</p></div>
+      <div><h4>Qualité</h4><p>Vérification de syntaxe, tests de cohérence des règles de commission, tests de fumée après chaque déploiement.</p></div>
+    </div>
+  </div>
+</section>
 
-// Planning
-const JOURS = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
-const PLANNING = { "Camille D.": "MMAJ-M", "Noah V.": "AAMMJ-", "Lina R.": "-JJAAM", "Sam O.": "JM-MAJ" };
-const NOMS = { M: ["matin", "9h–14h"], A: ["aprem", "13h–18h"], J: ["jour", "9h–18h"], "-": ["repos", "repos"] };
-$("semaine").innerHTML = "<div></div>" + JOURS.map(j => "<div class='tete'>" + j + "</div>").join("") +
-  Object.entries(PLANNING).map(([nom, s]) => "<div class='nom'>" + nom + "</div>" +
-    [...s].map(c => "<div class='" + NOMS[c][0] + "'>" + NOMS[c][1] + "</div>").join("")).join("");
+<section class="fin">
+  <div class="page">
+    <div class="sur">À vous</div>
+    <h2>Envie de cliquer ?</h2>
+    <p>La démo reprend quatre écrans — tableau de bord, ventes, horaires et stock — avec des données fictives. Encodez une vente et regardez la commission se calculer.</p>
+    <a class="btn plein" href="demo/">Ouvrir la démo</a>
+    <a class="btn" href="../">Retour au portfolio</a>
+  </div>
+</section>
 
-apercu();
-dessiner();
-</script>
+<footer>
+  <div class="page">Présentation réalisée par Dylan · écrans reconstitués, données fictives · le code de l'application n'est pas publié.</div>
+</footer>
+
 </body>
 </html>
